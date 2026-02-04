@@ -1,0 +1,611 @@
+
+GccApplication3.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         00000362  00000000  00000000  00000094  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         0000000e  00800060  00000362  000003f6  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .bss          0000000b  0080006e  0080006e  00000404  2**0
+                  ALLOC
+  3 .comment      00000030  00000000  00000000  00000404  2**0
+                  CONTENTS, READONLY
+  4 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  00000434  2**2
+                  CONTENTS, READONLY
+  5 .debug_aranges 00000048  00000000  00000000  00000470  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_info   00000898  00000000  00000000  000004b8  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_abbrev 00000638  00000000  00000000  00000d50  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_line   00000435  00000000  00000000  00001388  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_frame  000000a4  00000000  00000000  000017c0  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_str    00000426  00000000  00000000  00001864  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_loc    000001da  00000000  00000000  00001c8a  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_ranges 00000038  00000000  00000000  00001e64  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	12 c0       	rjmp	.+36     	; 0x26 <__ctors_end>
+   2:	2c c0       	rjmp	.+88     	; 0x5c <__bad_interrupt>
+   4:	2b c0       	rjmp	.+86     	; 0x5c <__bad_interrupt>
+   6:	b8 c0       	rjmp	.+368    	; 0x178 <__vector_3>
+   8:	29 c0       	rjmp	.+82     	; 0x5c <__bad_interrupt>
+   a:	28 c0       	rjmp	.+80     	; 0x5c <__bad_interrupt>
+   c:	27 c0       	rjmp	.+78     	; 0x5c <__bad_interrupt>
+   e:	26 c0       	rjmp	.+76     	; 0x5c <__bad_interrupt>
+  10:	25 c0       	rjmp	.+74     	; 0x5c <__bad_interrupt>
+  12:	24 c0       	rjmp	.+72     	; 0x5c <__bad_interrupt>
+  14:	23 c0       	rjmp	.+70     	; 0x5c <__bad_interrupt>
+  16:	22 c0       	rjmp	.+68     	; 0x5c <__bad_interrupt>
+  18:	21 c0       	rjmp	.+66     	; 0x5c <__bad_interrupt>
+  1a:	20 c0       	rjmp	.+64     	; 0x5c <__bad_interrupt>
+  1c:	1f c0       	rjmp	.+62     	; 0x5c <__bad_interrupt>
+  1e:	1e c0       	rjmp	.+60     	; 0x5c <__bad_interrupt>
+  20:	1d c0       	rjmp	.+58     	; 0x5c <__bad_interrupt>
+  22:	1c c0       	rjmp	.+56     	; 0x5c <__bad_interrupt>
+  24:	1b c0       	rjmp	.+54     	; 0x5c <__bad_interrupt>
+
+00000026 <__ctors_end>:
+  26:	11 24       	eor	r1, r1
+  28:	1f be       	out	0x3f, r1	; 63
+  2a:	cf e5       	ldi	r28, 0x5F	; 95
+  2c:	d4 e0       	ldi	r29, 0x04	; 4
+  2e:	de bf       	out	0x3e, r29	; 62
+  30:	cd bf       	out	0x3d, r28	; 61
+
+00000032 <__do_copy_data>:
+  32:	10 e0       	ldi	r17, 0x00	; 0
+  34:	a0 e6       	ldi	r26, 0x60	; 96
+  36:	b0 e0       	ldi	r27, 0x00	; 0
+  38:	e2 e6       	ldi	r30, 0x62	; 98
+  3a:	f3 e0       	ldi	r31, 0x03	; 3
+  3c:	02 c0       	rjmp	.+4      	; 0x42 <__SREG__+0x3>
+  3e:	05 90       	lpm	r0, Z+
+  40:	0d 92       	st	X+, r0
+  42:	ae 36       	cpi	r26, 0x6E	; 110
+  44:	b1 07       	cpc	r27, r17
+  46:	d9 f7       	brne	.-10     	; 0x3e <__SP_H__>
+
+00000048 <__do_clear_bss>:
+  48:	20 e0       	ldi	r18, 0x00	; 0
+  4a:	ae e6       	ldi	r26, 0x6E	; 110
+  4c:	b0 e0       	ldi	r27, 0x00	; 0
+  4e:	01 c0       	rjmp	.+2      	; 0x52 <.do_clear_bss_start>
+
+00000050 <.do_clear_bss_loop>:
+  50:	1d 92       	st	X+, r1
+
+00000052 <.do_clear_bss_start>:
+  52:	a9 37       	cpi	r26, 0x79	; 121
+  54:	b2 07       	cpc	r27, r18
+  56:	e1 f7       	brne	.-8      	; 0x50 <.do_clear_bss_loop>
+  58:	66 d1       	rcall	.+716    	; 0x326 <main>
+  5a:	81 c1       	rjmp	.+770    	; 0x35e <_exit>
+
+0000005c <__bad_interrupt>:
+  5c:	d1 cf       	rjmp	.-94     	; 0x0 <__vectors>
+
+0000005e <_Z8init_allv>:
+uint8_t show_minus = 0;
+
+// Инициализация
+void init_all() {
+	// PORTD - сегменты индикаторов
+	DDRD = 0xFF;
+  5e:	8f ef       	ldi	r24, 0xFF	; 255
+  60:	81 bb       	out	0x11, r24	; 17
+	PORTD = 0xFF;
+  62:	82 bb       	out	0x12, r24	; 18
+	
+	// PORTB: PB0,PB1,PB2 - аноды, PB4,PB5,PB6 - кнопки
+	DDRB = (1 << PB0) | (1 << PB1) | (1 << PB2);
+  64:	87 e0       	ldi	r24, 0x07	; 7
+  66:	87 bb       	out	0x17, r24	; 23
+	PORTB |= (1 << PB4) | (1 << PB5) | (1 << PB6);
+  68:	88 b3       	in	r24, 0x18	; 24
+  6a:	80 67       	ori	r24, 0x70	; 112
+  6c:	88 bb       	out	0x18, r24	; 24
+	
+	// Таймер 2 для динамической индикации
+	TCCR2 = (1 << WGM21);           // CTC режим
+  6e:	88 e0       	ldi	r24, 0x08	; 8
+  70:	85 bd       	out	0x25, r24	; 37
+	TCCR2 |= (1 << CS22);           // Предделитель 64
+  72:	85 b5       	in	r24, 0x25	; 37
+  74:	84 60       	ori	r24, 0x04	; 4
+  76:	85 bd       	out	0x25, r24	; 37
+	OCR2 = 128;                     // Частота ~122 Гц
+  78:	80 e8       	ldi	r24, 0x80	; 128
+  7a:	83 bd       	out	0x23, r24	; 35
+	TIMSK |= (1 << OCIE2);          // Прерывание
+  7c:	89 b7       	in	r24, 0x39	; 57
+  7e:	80 68       	ori	r24, 0x80	; 128
+  80:	89 bf       	out	0x39, r24	; 57
+  82:	08 95       	ret
+
+00000084 <_Z13update_digitsj>:
+}
+
+// Разложить число на цифры
+void update_digits(uint16_t num) {
+  84:	0f 93       	push	r16
+  86:	1f 93       	push	r17
+  88:	cf 93       	push	r28
+  8a:	df 93       	push	r29
+  8c:	ec 01       	movw	r28, r24
+	if (show_minus) {
+  8e:	80 91 72 00 	lds	r24, 0x0072	; 0x800072 <show_minus>
+  92:	88 23       	and	r24, r24
+  94:	39 f0       	breq	.+14     	; 0xa4 <_Z13update_digitsj+0x20>
+		digits[0] = 10;  // минус
+  96:	e5 e7       	ldi	r30, 0x75	; 117
+  98:	f0 e0       	ldi	r31, 0x00	; 0
+  9a:	8a e0       	ldi	r24, 0x0A	; 10
+  9c:	80 83       	st	Z, r24
+		digits[1] = 10;  // минус
+  9e:	81 83       	std	Z+1, r24	; 0x01
+		digits[2] = 10;  // минус
+  a0:	82 83       	std	Z+2, r24	; 0x02
+  a2:	65 c0       	rjmp	.+202    	; 0x16e <_Z13update_digitsj+0xea>
+		} else {
+		digits[0] = (num / 100) % 10;  // сотни
+  a4:	9e 01       	movw	r18, r28
+  a6:	36 95       	lsr	r19
+  a8:	27 95       	ror	r18
+  aa:	36 95       	lsr	r19
+  ac:	27 95       	ror	r18
+  ae:	ab e7       	ldi	r26, 0x7B	; 123
+  b0:	b4 e1       	ldi	r27, 0x14	; 20
+  b2:	49 d1       	rcall	.+658    	; 0x346 <__umulhisi3>
+  b4:	fc 01       	movw	r30, r24
+  b6:	f6 95       	lsr	r31
+  b8:	e7 95       	ror	r30
+  ba:	9f 01       	movw	r18, r30
+  bc:	ad ec       	ldi	r26, 0xCD	; 205
+  be:	bc ec       	ldi	r27, 0xCC	; 204
+  c0:	42 d1       	rcall	.+644    	; 0x346 <__umulhisi3>
+  c2:	ac 01       	movw	r20, r24
+  c4:	56 95       	lsr	r21
+  c6:	47 95       	ror	r20
+  c8:	56 95       	lsr	r21
+  ca:	47 95       	ror	r20
+  cc:	56 95       	lsr	r21
+  ce:	47 95       	ror	r20
+  d0:	ca 01       	movw	r24, r20
+  d2:	88 0f       	add	r24, r24
+  d4:	99 1f       	adc	r25, r25
+  d6:	44 0f       	add	r20, r20
+  d8:	55 1f       	adc	r21, r21
+  da:	44 0f       	add	r20, r20
+  dc:	55 1f       	adc	r21, r21
+  de:	44 0f       	add	r20, r20
+  e0:	55 1f       	adc	r21, r21
+  e2:	48 0f       	add	r20, r24
+  e4:	59 1f       	adc	r21, r25
+  e6:	24 1b       	sub	r18, r20
+  e8:	35 0b       	sbc	r19, r21
+  ea:	a9 01       	movw	r20, r18
+  ec:	05 e7       	ldi	r16, 0x75	; 117
+  ee:	10 e0       	ldi	r17, 0x00	; 0
+  f0:	d8 01       	movw	r26, r16
+  f2:	2c 93       	st	X, r18
+		digits[1] = (num / 10) % 10;   // десятки
+  f4:	9e 01       	movw	r18, r28
+  f6:	ad ec       	ldi	r26, 0xCD	; 205
+  f8:	bc ec       	ldi	r27, 0xCC	; 204
+  fa:	25 d1       	rcall	.+586    	; 0x346 <__umulhisi3>
+  fc:	fc 01       	movw	r30, r24
+  fe:	f6 95       	lsr	r31
+ 100:	e7 95       	ror	r30
+ 102:	f6 95       	lsr	r31
+ 104:	e7 95       	ror	r30
+ 106:	f6 95       	lsr	r31
+ 108:	e7 95       	ror	r30
+ 10a:	9f 01       	movw	r18, r30
+ 10c:	1c d1       	rcall	.+568    	; 0x346 <__umulhisi3>
+ 10e:	96 95       	lsr	r25
+ 110:	87 95       	ror	r24
+ 112:	96 95       	lsr	r25
+ 114:	87 95       	ror	r24
+ 116:	96 95       	lsr	r25
+ 118:	87 95       	ror	r24
+ 11a:	9c 01       	movw	r18, r24
+ 11c:	22 0f       	add	r18, r18
+ 11e:	33 1f       	adc	r19, r19
+ 120:	88 0f       	add	r24, r24
+ 122:	99 1f       	adc	r25, r25
+ 124:	88 0f       	add	r24, r24
+ 126:	99 1f       	adc	r25, r25
+ 128:	88 0f       	add	r24, r24
+ 12a:	99 1f       	adc	r25, r25
+ 12c:	82 0f       	add	r24, r18
+ 12e:	93 1f       	adc	r25, r19
+ 130:	9f 01       	movw	r18, r30
+ 132:	28 1b       	sub	r18, r24
+ 134:	39 0b       	sbc	r19, r25
+ 136:	52 2f       	mov	r21, r18
+ 138:	d8 01       	movw	r26, r16
+ 13a:	11 96       	adiw	r26, 0x01	; 1
+ 13c:	2c 93       	st	X, r18
+		digits[2] = num % 10;          // единицы
+ 13e:	cf 01       	movw	r24, r30
+ 140:	88 0f       	add	r24, r24
+ 142:	99 1f       	adc	r25, r25
+ 144:	ee 0f       	add	r30, r30
+ 146:	ff 1f       	adc	r31, r31
+ 148:	ee 0f       	add	r30, r30
+ 14a:	ff 1f       	adc	r31, r31
+ 14c:	ee 0f       	add	r30, r30
+ 14e:	ff 1f       	adc	r31, r31
+ 150:	e8 0f       	add	r30, r24
+ 152:	f9 1f       	adc	r31, r25
+ 154:	ce 1b       	sub	r28, r30
+ 156:	df 0b       	sbc	r29, r31
+ 158:	f8 01       	movw	r30, r16
+ 15a:	c2 83       	std	Z+2, r28	; 0x02
+		
+		// Скрыть ведущие нули
+		if (digits[0] == 0) {
+ 15c:	41 11       	cpse	r20, r1
+ 15e:	07 c0       	rjmp	.+14     	; 0x16e <_Z13update_digitsj+0xea>
+			digits[0] = 11;  // пусто
+ 160:	8b e0       	ldi	r24, 0x0B	; 11
+ 162:	80 93 75 00 	sts	0x0075, r24	; 0x800075 <digits>
+			if (digits[1] == 0) {
+ 166:	51 11       	cpse	r21, r1
+ 168:	02 c0       	rjmp	.+4      	; 0x16e <_Z13update_digitsj+0xea>
+				digits[1] = 11;  // пусто
+ 16a:	80 93 76 00 	sts	0x0076, r24	; 0x800076 <digits+0x1>
+			}
+		}
+	}
+}
+ 16e:	df 91       	pop	r29
+ 170:	cf 91       	pop	r28
+ 172:	1f 91       	pop	r17
+ 174:	0f 91       	pop	r16
+ 176:	08 95       	ret
+
+00000178 <__vector_3>:
+
+// Прерывание для динамической индикации - КЛЮЧЕВОЙ МОМЕНТ!
+ISR(TIMER2_COMP_vect) {
+ 178:	1f 92       	push	r1
+ 17a:	0f 92       	push	r0
+ 17c:	0f b6       	in	r0, 0x3f	; 63
+ 17e:	0f 92       	push	r0
+ 180:	11 24       	eor	r1, r1
+ 182:	8f 93       	push	r24
+ 184:	ef 93       	push	r30
+ 186:	ff 93       	push	r31
+	// 1. СНАЧАЛА выключить ВСЕ индикаторы
+	PORTB |= (1 << PB0) | (1 << PB1) | (1 << PB2);
+ 188:	88 b3       	in	r24, 0x18	; 24
+ 18a:	87 60       	ori	r24, 0x07	; 7
+ 18c:	88 bb       	out	0x18, r24	; 24
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 18e:	80 e1       	ldi	r24, 0x10	; 16
+ 190:	8a 95       	dec	r24
+ 192:	f1 f7       	brne	.-4      	; 0x190 <__vector_3+0x18>
+ 194:	00 c0       	rjmp	.+0      	; 0x196 <__vector_3+0x1e>
+	// 2. Небольшая задержка для полного гашения (ВАЖНО!)
+	// Без этого будет "призрачное" изображение
+	_delay_us(50);
+	
+	// 3. Установить сегменты для текущей цифры
+	PORTD = seg_codes[digits[current_digit]];
+ 196:	e0 91 78 00 	lds	r30, 0x0078	; 0x800078 <current_digit>
+ 19a:	f0 e0       	ldi	r31, 0x00	; 0
+ 19c:	eb 58       	subi	r30, 0x8B	; 139
+ 19e:	ff 4f       	sbci	r31, 0xFF	; 255
+ 1a0:	e0 81       	ld	r30, Z
+ 1a2:	f0 e0       	ldi	r31, 0x00	; 0
+ 1a4:	ee 59       	subi	r30, 0x9E	; 158
+ 1a6:	ff 4f       	sbci	r31, 0xFF	; 255
+ 1a8:	80 81       	ld	r24, Z
+ 1aa:	82 bb       	out	0x12, r24	; 18
+	
+	// 4. Включить ТОЛЬКО нужный индикатор
+	switch(current_digit) {
+ 1ac:	80 91 78 00 	lds	r24, 0x0078	; 0x800078 <current_digit>
+ 1b0:	81 30       	cpi	r24, 0x01	; 1
+ 1b2:	41 f0       	breq	.+16     	; 0x1c4 <__vector_3+0x4c>
+ 1b4:	18 f0       	brcs	.+6      	; 0x1bc <__vector_3+0x44>
+ 1b6:	82 30       	cpi	r24, 0x02	; 2
+ 1b8:	49 f0       	breq	.+18     	; 0x1cc <__vector_3+0x54>
+ 1ba:	0b c0       	rjmp	.+22     	; 0x1d2 <__vector_3+0x5a>
+		case 0:  // Сотни - первый индикатор (PB0)
+		PORTB &= ~(1 << PB0);
+ 1bc:	88 b3       	in	r24, 0x18	; 24
+ 1be:	8e 7f       	andi	r24, 0xFE	; 254
+ 1c0:	88 bb       	out	0x18, r24	; 24
+		break;
+ 1c2:	07 c0       	rjmp	.+14     	; 0x1d2 <__vector_3+0x5a>
+		case 1:  // Десятки - второй индикатор (PB1)
+		PORTB &= ~(1 << PB1);
+ 1c4:	88 b3       	in	r24, 0x18	; 24
+ 1c6:	8d 7f       	andi	r24, 0xFD	; 253
+ 1c8:	88 bb       	out	0x18, r24	; 24
+		break;
+ 1ca:	03 c0       	rjmp	.+6      	; 0x1d2 <__vector_3+0x5a>
+		case 2:  // Единицы - третий индикатор (PB2)
+		PORTB &= ~(1 << PB2);
+ 1cc:	88 b3       	in	r24, 0x18	; 24
+ 1ce:	8b 7f       	andi	r24, 0xFB	; 251
+ 1d0:	88 bb       	out	0x18, r24	; 24
+		break;
+	}
+	
+	// 5. Перейти к следующей цифре
+	current_digit++;
+ 1d2:	80 91 78 00 	lds	r24, 0x0078	; 0x800078 <current_digit>
+ 1d6:	8f 5f       	subi	r24, 0xFF	; 255
+ 1d8:	80 93 78 00 	sts	0x0078, r24	; 0x800078 <current_digit>
+	if (current_digit >= 3) {
+ 1dc:	80 91 78 00 	lds	r24, 0x0078	; 0x800078 <current_digit>
+ 1e0:	83 30       	cpi	r24, 0x03	; 3
+ 1e2:	10 f0       	brcs	.+4      	; 0x1e8 <__vector_3+0x70>
+		current_digit = 0;
+ 1e4:	10 92 78 00 	sts	0x0078, r1	; 0x800078 <current_digit>
+	}
+}
+ 1e8:	ff 91       	pop	r31
+ 1ea:	ef 91       	pop	r30
+ 1ec:	8f 91       	pop	r24
+ 1ee:	0f 90       	pop	r0
+ 1f0:	0f be       	out	0x3f, r0	; 63
+ 1f2:	0f 90       	pop	r0
+ 1f4:	1f 90       	pop	r1
+ 1f6:	18 95       	reti
+
+000001f8 <_Z13check_buttonsv>:
+
+// Простая обработка кнопок
+void check_buttons() {
+	// Кнопка REVERS (PB4)
+	if (!(PINB & (1 << PB4))) {
+ 1f8:	b4 99       	sbic	0x16, 4	; 22
+ 1fa:	0f c0       	rjmp	.+30     	; 0x21a <__EEPROM_REGION_LENGTH__+0x1a>
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 1fc:	87 ea       	ldi	r24, 0xA7	; 167
+ 1fe:	91 e6       	ldi	r25, 0x61	; 97
+ 200:	01 97       	sbiw	r24, 0x01	; 1
+ 202:	f1 f7       	brne	.-4      	; 0x200 <__EEPROM_REGION_LENGTH__>
+ 204:	00 c0       	rjmp	.+0      	; 0x206 <__EEPROM_REGION_LENGTH__+0x6>
+ 206:	00 00       	nop
+		_delay_ms(100);
+		if (!(PINB & (1 << PB4))) {
+ 208:	b4 99       	sbic	0x16, 4	; 22
+ 20a:	07 c0       	rjmp	.+14     	; 0x21a <__EEPROM_REGION_LENGTH__+0x1a>
+			direction = -direction;
+ 20c:	80 91 60 00 	lds	r24, 0x0060	; 0x800060 <__DATA_REGION_ORIGIN__>
+ 210:	81 95       	neg	r24
+ 212:	80 93 60 00 	sts	0x0060, r24	; 0x800060 <__DATA_REGION_ORIGIN__>
+			while (!(PINB & (1 << PB4)));
+ 216:	b4 9b       	sbis	0x16, 4	; 22
+ 218:	fe cf       	rjmp	.-4      	; 0x216 <__EEPROM_REGION_LENGTH__+0x16>
+		}
+	}
+	
+	// Кнопка MODE (PB5) - вкл/выкл автосчет
+	if (!(PINB & (1 << PB5))) {
+ 21a:	b5 99       	sbic	0x16, 5	; 22
+ 21c:	11 c0       	rjmp	.+34     	; 0x240 <__EEPROM_REGION_LENGTH__+0x40>
+ 21e:	87 ea       	ldi	r24, 0xA7	; 167
+ 220:	91 e6       	ldi	r25, 0x61	; 97
+ 222:	01 97       	sbiw	r24, 0x01	; 1
+ 224:	f1 f7       	brne	.-4      	; 0x222 <__EEPROM_REGION_LENGTH__+0x22>
+ 226:	00 c0       	rjmp	.+0      	; 0x228 <__EEPROM_REGION_LENGTH__+0x28>
+ 228:	00 00       	nop
+		_delay_ms(100);
+		if (!(PINB & (1 << PB5))) {
+ 22a:	b5 99       	sbic	0x16, 5	; 22
+ 22c:	09 c0       	rjmp	.+18     	; 0x240 <__EEPROM_REGION_LENGTH__+0x40>
+			counting = !counting;
+ 22e:	81 e0       	ldi	r24, 0x01	; 1
+ 230:	90 91 61 00 	lds	r25, 0x0061	; 0x800061 <counting>
+ 234:	91 11       	cpse	r25, r1
+ 236:	80 e0       	ldi	r24, 0x00	; 0
+ 238:	80 93 61 00 	sts	0x0061, r24	; 0x800061 <counting>
+			while (!(PINB & (1 << PB5)));
+ 23c:	b5 9b       	sbis	0x16, 5	; 22
+ 23e:	fe cf       	rjmp	.-4      	; 0x23c <__EEPROM_REGION_LENGTH__+0x3c>
+		}
+	}
+	
+	// Кнопка COUNT (PB6) - сброс на 0
+	if (!(PINB & (1 << PB6))) {
+ 240:	b6 99       	sbic	0x16, 6	; 22
+ 242:	16 c0       	rjmp	.+44     	; 0x270 <__EEPROM_REGION_LENGTH__+0x70>
+ 244:	87 ea       	ldi	r24, 0xA7	; 167
+ 246:	91 e6       	ldi	r25, 0x61	; 97
+ 248:	01 97       	sbiw	r24, 0x01	; 1
+ 24a:	f1 f7       	brne	.-4      	; 0x248 <__EEPROM_REGION_LENGTH__+0x48>
+ 24c:	00 c0       	rjmp	.+0      	; 0x24e <__EEPROM_REGION_LENGTH__+0x4e>
+ 24e:	00 00       	nop
+		_delay_ms(100);
+		if (!(PINB & (1 << PB6))) {
+ 250:	b6 99       	sbic	0x16, 6	; 22
+ 252:	0e c0       	rjmp	.+28     	; 0x270 <__EEPROM_REGION_LENGTH__+0x70>
+			counter = 0;
+ 254:	10 92 74 00 	sts	0x0074, r1	; 0x800074 <counter+0x1>
+ 258:	10 92 73 00 	sts	0x0073, r1	; 0x800073 <counter>
+			direction = 1;
+ 25c:	81 e0       	ldi	r24, 0x01	; 1
+ 25e:	80 93 60 00 	sts	0x0060, r24	; 0x800060 <__DATA_REGION_ORIGIN__>
+			show_minus = 0;
+ 262:	10 92 72 00 	sts	0x0072, r1	; 0x800072 <show_minus>
+			update_digits(counter);
+ 266:	80 e0       	ldi	r24, 0x00	; 0
+ 268:	90 e0       	ldi	r25, 0x00	; 0
+ 26a:	0c df       	rcall	.-488    	; 0x84 <_Z13update_digitsj>
+			while (!(PINB & (1 << PB6)));
+ 26c:	b6 9b       	sbis	0x16, 6	; 22
+ 26e:	fe cf       	rjmp	.-4      	; 0x26c <__EEPROM_REGION_LENGTH__+0x6c>
+ 270:	08 95       	ret
+
+00000272 <_Z10auto_countv>:
+
+// Автоматический счет
+void auto_count() {
+	static uint32_t timer = 0;
+	
+	if (!counting) return;
+ 272:	80 91 61 00 	lds	r24, 0x0061	; 0x800061 <counting>
+ 276:	88 23       	and	r24, r24
+ 278:	09 f4       	brne	.+2      	; 0x27c <_Z10auto_countv+0xa>
+ 27a:	54 c0       	rjmp	.+168    	; 0x324 <_Z10auto_countv+0xb2>
+	
+	timer++;
+ 27c:	80 91 6e 00 	lds	r24, 0x006E	; 0x80006e <__data_end>
+ 280:	90 91 6f 00 	lds	r25, 0x006F	; 0x80006f <__data_end+0x1>
+ 284:	a0 91 70 00 	lds	r26, 0x0070	; 0x800070 <__data_end+0x2>
+ 288:	b0 91 71 00 	lds	r27, 0x0071	; 0x800071 <__data_end+0x3>
+ 28c:	01 96       	adiw	r24, 0x01	; 1
+ 28e:	a1 1d       	adc	r26, r1
+ 290:	b1 1d       	adc	r27, r1
+ 292:	80 93 6e 00 	sts	0x006E, r24	; 0x80006e <__data_end>
+ 296:	90 93 6f 00 	sts	0x006F, r25	; 0x80006f <__data_end+0x1>
+ 29a:	a0 93 70 00 	sts	0x0070, r26	; 0x800070 <__data_end+0x2>
+ 29e:	b0 93 71 00 	sts	0x0071, r27	; 0x800071 <__data_end+0x3>
+	if (timer >= 1000) {  // 1 секунда
+ 2a2:	88 3e       	cpi	r24, 0xE8	; 232
+ 2a4:	93 40       	sbci	r25, 0x03	; 3
+ 2a6:	a1 05       	cpc	r26, r1
+ 2a8:	b1 05       	cpc	r27, r1
+ 2aa:	e0 f1       	brcs	.+120    	; 0x324 <_Z10auto_countv+0xb2>
+		timer = 0;
+ 2ac:	10 92 6e 00 	sts	0x006E, r1	; 0x80006e <__data_end>
+ 2b0:	10 92 6f 00 	sts	0x006F, r1	; 0x80006f <__data_end+0x1>
+ 2b4:	10 92 70 00 	sts	0x0070, r1	; 0x800070 <__data_end+0x2>
+ 2b8:	10 92 71 00 	sts	0x0071, r1	; 0x800071 <__data_end+0x3>
+		
+		if (direction == 1) {
+ 2bc:	80 91 60 00 	lds	r24, 0x0060	; 0x800060 <__DATA_REGION_ORIGIN__>
+ 2c0:	81 30       	cpi	r24, 0x01	; 1
+ 2c2:	91 f4       	brne	.+36     	; 0x2e8 <_Z10auto_countv+0x76>
+			// Прямой счет: 0 ? 111
+			if (counter < MAX_VALUE) {
+ 2c4:	80 91 73 00 	lds	r24, 0x0073	; 0x800073 <counter>
+ 2c8:	90 91 74 00 	lds	r25, 0x0074	; 0x800074 <counter+0x1>
+ 2cc:	8f 36       	cpi	r24, 0x6F	; 111
+ 2ce:	91 05       	cpc	r25, r1
+ 2d0:	30 f4       	brcc	.+12     	; 0x2de <_Z10auto_countv+0x6c>
+				counter++;
+ 2d2:	01 96       	adiw	r24, 0x01	; 1
+ 2d4:	90 93 74 00 	sts	0x0074, r25	; 0x800074 <counter+0x1>
+ 2d8:	80 93 73 00 	sts	0x0073, r24	; 0x800073 <counter>
+ 2dc:	1e c0       	rjmp	.+60     	; 0x31a <_Z10auto_countv+0xa8>
+				} else {
+				counter = 0;
+ 2de:	10 92 74 00 	sts	0x0074, r1	; 0x800074 <counter+0x1>
+ 2e2:	10 92 73 00 	sts	0x0073, r1	; 0x800073 <counter>
+ 2e6:	19 c0       	rjmp	.+50     	; 0x31a <_Z10auto_countv+0xa8>
+			}
+			} else {
+			// Обратный счет: 111 ? 0
+			if (counter > 0) {
+ 2e8:	80 91 73 00 	lds	r24, 0x0073	; 0x800073 <counter>
+ 2ec:	90 91 74 00 	lds	r25, 0x0074	; 0x800074 <counter+0x1>
+ 2f0:	00 97       	sbiw	r24, 0x00	; 0
+ 2f2:	59 f0       	breq	.+22     	; 0x30a <_Z10auto_countv+0x98>
+				counter--;
+ 2f4:	01 97       	sbiw	r24, 0x01	; 1
+ 2f6:	90 93 74 00 	sts	0x0074, r25	; 0x800074 <counter+0x1>
+ 2fa:	80 93 73 00 	sts	0x0073, r24	; 0x800073 <counter>
+				// При достижении 0 показать минус
+				if (counter == 0) {
+ 2fe:	89 2b       	or	r24, r25
+ 300:	61 f4       	brne	.+24     	; 0x31a <_Z10auto_countv+0xa8>
+					show_minus = 1;
+ 302:	81 e0       	ldi	r24, 0x01	; 1
+ 304:	80 93 72 00 	sts	0x0072, r24	; 0x800072 <show_minus>
+ 308:	08 c0       	rjmp	.+16     	; 0x31a <_Z10auto_countv+0xa8>
+				}
+				} else {
+				counter = MAX_VALUE;
+ 30a:	8f e6       	ldi	r24, 0x6F	; 111
+ 30c:	90 e0       	ldi	r25, 0x00	; 0
+ 30e:	90 93 74 00 	sts	0x0074, r25	; 0x800074 <counter+0x1>
+ 312:	80 93 73 00 	sts	0x0073, r24	; 0x800073 <counter>
+				show_minus = 0;
+ 316:	10 92 72 00 	sts	0x0072, r1	; 0x800072 <show_minus>
+			}
+		}
+		
+		update_digits(counter);
+ 31a:	80 91 73 00 	lds	r24, 0x0073	; 0x800073 <counter>
+ 31e:	90 91 74 00 	lds	r25, 0x0074	; 0x800074 <counter+0x1>
+ 322:	b0 de       	rcall	.-672    	; 0x84 <_Z13update_digitsj>
+ 324:	08 95       	ret
+
+00000326 <main>:
+	}
+}
+
+int main() {
+	// Инициализация
+	init_all();
+ 326:	9b de       	rcall	.-714    	; 0x5e <_Z8init_allv>
+	
+	// Начальное значение
+	update_digits(counter);
+ 328:	80 91 73 00 	lds	r24, 0x0073	; 0x800073 <counter>
+ 32c:	90 91 74 00 	lds	r25, 0x0074	; 0x800074 <counter+0x1>
+ 330:	a9 de       	rcall	.-686    	; 0x84 <_Z13update_digitsj>
+	
+	// Включить прерывания
+	sei();
+ 332:	78 94       	sei
+	
+	// Главный цикл
+	while (1) {
+		check_buttons();
+ 334:	61 df       	rcall	.-318    	; 0x1f8 <_Z13check_buttonsv>
+		auto_count();
+ 336:	9d df       	rcall	.-198    	; 0x272 <_Z10auto_countv>
+ 338:	89 ef       	ldi	r24, 0xF9	; 249
+ 33a:	90 e0       	ldi	r25, 0x00	; 0
+ 33c:	01 97       	sbiw	r24, 0x01	; 1
+ 33e:	f1 f7       	brne	.-4      	; 0x33c <main+0x16>
+ 340:	00 c0       	rjmp	.+0      	; 0x342 <main+0x1c>
+ 342:	00 00       	nop
+ 344:	f7 cf       	rjmp	.-18     	; 0x334 <main+0xe>
+
+00000346 <__umulhisi3>:
+ 346:	a2 9f       	mul	r26, r18
+ 348:	b0 01       	movw	r22, r0
+ 34a:	b3 9f       	mul	r27, r19
+ 34c:	c0 01       	movw	r24, r0
+ 34e:	a3 9f       	mul	r26, r19
+ 350:	01 d0       	rcall	.+2      	; 0x354 <__umulhisi3+0xe>
+ 352:	b2 9f       	mul	r27, r18
+ 354:	70 0d       	add	r23, r0
+ 356:	81 1d       	adc	r24, r1
+ 358:	11 24       	eor	r1, r1
+ 35a:	91 1d       	adc	r25, r1
+ 35c:	08 95       	ret
+
+0000035e <_exit>:
+ 35e:	f8 94       	cli
+
+00000360 <__stop_program>:
+ 360:	ff cf       	rjmp	.-2      	; 0x360 <__stop_program>
